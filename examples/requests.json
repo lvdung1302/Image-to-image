@@ -1,0 +1,108 @@
+{
+    "ai_enhanced_generation": {
+        "description": "Generate image with full AI enhancement pipeline",
+        "endpoint": "POST /api/images/generate",
+        "request": {
+            "prompt": "Một cô gái đang đọc sách trong thư viện",
+            "parameters": {
+                "num_inference_steps": 4,
+                "guidance_scale": 0,
+                "width": 1024,
+                "height": 1024
+            },
+            "enhancement_config": {
+                "enable_translation": true,
+                "enable_enhancement": true,
+                "enable_style_filter": true,
+                "llm_provider": "gemini"
+            }
+        }
+    },
+    "minimal_enhancement": {
+        "description": "Simple prompt with default enhancement",
+        "endpoint": "POST /api/images/generate",
+        "request": {
+            "prompt": "A peaceful mountain landscape at sunset"
+        }
+    },
+    "custom_llm_provider": {
+        "description": "Use specific LLM provider for enhancement",
+        "endpoint": "POST /api/images/generate",
+        "request": {
+            "prompt": "Un chat mignon dans un jardin",
+            "enhancement_config": {
+                "llm_provider": "openai"
+            }
+        }
+    },
+    "no_translation": {
+        "description": "Skip translation, only enhance",
+        "endpoint": "POST /api/images/generate",
+        "request": {
+            "prompt": "A young woman reading in a library",
+            "enhancement_config": {
+                "enable_translation": false,
+                "enable_enhancement": true,
+                "enable_style_filter": true
+            }
+        }
+    },
+    "batch_generation": {
+        "description": "Generate multiple images with AI enhancement",
+        "endpoint": "POST /api/images/generate-batch",
+        "request": {
+            "prompts": [
+                "A serene mountain landscape at sunset",
+                "Một con mèo dễ thương trong vườn",
+                "Un café parisien animé"
+            ],
+            "parameters": {
+                "num_inference_steps": 4,
+                "width": 1024,
+                "height": 1024
+            },
+            "enhancement_config": {
+                "enable_translation": true,
+                "enable_enhancement": true,
+                "enable_style_filter": true
+            }
+        }
+    },
+    "direct_flux": {
+        "description": "Direct FLUX generation without AI enhancement",
+        "endpoint": "POST /api/images/generate-direct",
+        "request": {
+            "prompt": "Close-up, young woman with shoulder-length wavy brown hair, amber eyes, yellow oversized t-shirt, lying on messy dorm bed reading a book, sunlight streaming through window, peaceful atmosphere, warm morning light, consistent 2D illustration style, flat art, anime aesthetic",
+            "parameters": {
+                "num_inference_steps": 4,
+                "guidance_scale": 0,
+                "width": 1024,
+                "height": 1024
+            }
+        }
+    },
+    "custom_size": {
+        "description": "Generate with custom dimensions",
+        "endpoint": "POST /api/images/generate",
+        "request": {
+            "prompt": "A bustling city street at night with neon lights",
+            "parameters": {
+                "num_inference_steps": 8,
+                "width": 1280,
+                "height": 720
+            }
+        }
+    },
+    "character_consistency": {
+        "description": "Generate character with specific visual anchors",
+        "endpoint": "POST /api/images/generate",
+        "request": {
+            "prompt": "Medium shot, young woman named Lê Lô, shoulder-length wavy brown hair, amber eyes, yellow t-shirt, sitting at desk in dorm room, studying with books, warm afternoon light",
+            "enhancement_config": {
+                "enable_translation": false,
+                "enable_enhancement": true,
+                "enable_style_filter": true
+            }
+        }
+    }
+}

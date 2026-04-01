@@ -1,0 +1,15 @@
+{
+    "prompt": "Transform this image into a professional product photo with clean white background, studio lighting, and enhanced colors",
+    "input_image": "base64_encoded_image_here",
+    "parameters": {
+        "width": 1024,
+        "height": 1024,
+        "num_inference_steps": 8,
+        "guidance_scale": 3.5
+    },
+    "enhancement_config": {
+        "enable_translation": true,
+        "enable_enhancement": true,
+        "enable_style_filter": false
+    }
+}

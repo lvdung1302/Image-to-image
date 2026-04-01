@@ -1,0 +1,20 @@
+{
+  "prompt": "Tạo banner marketing sản phẩm cho chương trình Tết",
+  "parameters": {
+    "width": 1200,
+    "height": 1200
+  },
+  "enhancement_config": {
+    "enable_translation": true,
+    "enable_style_filter": false,
+    "enable_enhancement": true
+  },
+  "product_marketing": {
+    "brand_name": "Le Petit Marseillais",
+    "product_name": "KEM TAY THIÊN NHIÊN",
+    "product_capacity": "75ml",
+    "gift_description": "Bông tắm cao cấp màu hồng và trắng",
+    "voucher_discount": "20%",
+    "theme": "Tết"
+  }
+}

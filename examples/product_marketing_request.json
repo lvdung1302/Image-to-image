@@ -1,0 +1,20 @@
+{
+    "prompt": "Create a professional product marketing image",
+    "product_marketing": {
+        "brand_name": "Coca-Cola",
+        "product_name": "Coca-Cola Zero Sugar",
+        "product_capacity": "330ml",
+        "gift_description": "Túi tote canvas cao cấp"
+    },
+    "parameters": {
+        "width": 1200,
+        "height": 1200,
+        "num_inference_steps": 8,
+        "guidance_scale": 3.5
+    },
+    "enhancement_config": {
+        "enable_translation": false,
+        "enable_enhancement": false,
+        "enable_style_filter": false
+    }
+}

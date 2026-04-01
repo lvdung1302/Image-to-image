@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  leonardo-image-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: leonardo-image-agent
+    ports:
+      - "8088:8088"
+    environment:
+      # Service Configuration
+      - SERVICE_NAME=leonardo-image-agent
+      - SERVICE_PORT=8088
+      - SERVICE_API_KEY=${SERVICE_API_KEY:-}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      
+      # Leonardo.ai Configuration
+      - LEONARDO_API_KEY=${LEONARDO_API_KEY}
+      - LEONARDO_MODEL=${LEONARDO_MODEL:-nano-banana-2}
+      - LEONARDO_TIMEOUT=${LEONARDO_TIMEOUT:-120}
+      - LEONARDO_MAX_RETRIES=${LEONARDO_MAX_RETRIES:-3}
+      - LEONARDO_RETRY_DELAY=${LEONARDO_RETRY_DELAY:-4}
+      - LEONARDO_STYLE_ID=${LEONARDO_STYLE_ID:-111dc692-d470-4eec-b791-3475abac4c46}
+      
+      # AI Provider Configuration
+      - DEFAULT_LLM_PROVIDER=${DEFAULT_LLM_PROVIDER:-gemini}
+      
+      # OpenAI
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o}
+      - OPENAI_TIMEOUT=${OPENAI_TIMEOUT:-60}
+      
+      # Anthropic (Claude)
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-sonnet-4-20250514}
+      - ANTHROPIC_TIMEOUT=${ANTHROPIC_TIMEOUT:-60}
+      
+      # Google Gemini
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.0-flash-exp}
+      - GEMINI_TIMEOUT=${GEMINI_TIMEOUT:-60}
+      
+      # Agent Configuration
+      - ENABLE_PROMPT_ENHANCEMENT=${ENABLE_PROMPT_ENHANCEMENT:-true}
+      - ENABLE_TRANSLATION=${ENABLE_TRANSLATION:-true}
+      - ENABLE_STYLE_FILTER=${ENABLE_STYLE_FILTER:-true}
+      - MAX_PROMPT_LENGTH=${MAX_PROMPT_LENGTH:-2000}
+    
+    volumes:
+      # Mount logs directory (optional)
+      - ./logs:/app/logs
+    
+    restart: unless-stopped
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8088/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    networks:
+      - leonardo-network
+
+networks:
+  leonardo-network:
+    driver: bridge
+
+volumes:
+  logs:
+    driver: local
